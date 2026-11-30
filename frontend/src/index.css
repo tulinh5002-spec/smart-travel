@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+
+  /* Token giao diện lấy từ Figma "Danang AI – Travel Assistant (Desktop)" */
+  --color-background: #ffffff;
+  --color-foreground: #0b223e;
+  --color-primary: #007da4;
+  --color-primary-foreground: #ffffff;
+  --color-muted: #f2f8fb;
+  --color-muted-foreground: #5c6b7a;
+  --color-accent: #d5f7f4;
+  --color-accent-foreground: #005652;
+  --color-turquoise: #00b8a4;
+  --color-sunset: #fa8927;
+  --color-sunset-foreground: #ffffff;
+  --color-navy: #091f3b;
+  --color-cloud: #eff6fb;
+  --color-ocean-soft: #e1f6ff;
+  --color-destructive: #dc2626;
+  --color-border: #dee6ec;
+  --color-ring: #007da4;
+
+  --radius-card: 1.75rem;
+  --radius-field: 0.875rem;
+
+  --shadow-soft: 0 4px 20px -8px rgb(11 34 62 / 0.12);
+  --shadow-card: 0 12px 32px -14px rgb(11 34 62 / 0.22);
+  --shadow-float: 0 24px 30px rgb(11 34 62 / 0.35);
+  --shadow-pop: 0 12px 16px rgb(11 34 62 / 0.22);
+  --shadow-btn: 0 4px 10px rgb(11 34 62 / 0.12);
+  --shadow-icon: 0 4px 20px rgb(11 34 62 / 0.12);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@utility bg-gradient-ocean {
+  background-image: linear-gradient(135deg, var(--color-primary), var(--color-turquoise));
+}
+@utility bg-gradient-hero {
+  background-image: linear-gradient(90deg, rgb(2 22 48 / 0.75) 0%, rgb(2 22 48 / 0.35) 55%, rgb(2 22 48 / 0) 100%);
+}
+/* Phủ tối dần xuống đáy cho ảnh có chữ ở dưới (thẻ ảnh, CTA, trang lỗi) */
+@utility bg-gradient-fade {
+  background-image: linear-gradient(180deg, rgb(2 17 39 / 0) 40%, rgb(2 17 39 / 0.85) 100%);
+}
+@utility bg-gradient-auth {
+  background-image: linear-gradient(180deg, rgb(2 22 48 / 0.1) 0%, rgb(2 18 40 / 0.48) 50%, rgb(2 17 39 / 0.85) 100%);
+}
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1rem;
+  @media (min-width: 640px) {
+    padding-inline: 1.5rem;
+  }
+}
+@utility eyebrow {
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-turquoise);
+}
+
+/* Thanh tiến trình khi điều hướng chờ route loader (Layout) */
+@keyframes nav-progress {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+/* Thanh chỉ hiện nếu điều hướng kéo dài quá animation-delay (Layout: 150 ms) */
+@keyframes nav-progress-show {
+  to { opacity: 1; }
+}

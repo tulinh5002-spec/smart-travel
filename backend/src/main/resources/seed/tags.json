@@ -1,0 +1,14 @@
+[
+  { "slug": "bien", "name": "Biển" },
+  { "slug": "thien-nhien", "name": "Thiên nhiên" },
+  { "slug": "lich-su", "name": "Lịch sử" },
+  { "slug": "van-hoa", "name": "Văn hóa" },
+  { "slug": "tam-linh", "name": "Tâm linh" },
+  { "slug": "am-thuc", "name": "Ẩm thực" },
+  { "slug": "check-in", "name": "Check-in" },
+  { "slug": "gia-dinh", "name": "Gia đình" },
+  { "slug": "mao-hiem", "name": "Mạo hiểm" },
+  { "slug": "ve-dem", "name": "Về đêm" },
+  { "slug": "mua-sam", "name": "Mua sắm" },
+  { "slug": "mien-phi", "name": "Miễn phí" }
+]

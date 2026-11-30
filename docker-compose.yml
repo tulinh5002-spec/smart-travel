@@ -1,0 +1,51 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: ${DB_NAME:-smart_travel}
+      POSTGRES_USER: ${DB_USER:-smart_travel}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-smart_travel}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${DB_USER:-smart_travel} -d ${DB_NAME:-smart_travel}" ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    profiles: [ "full" ]
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-smart_travel}
+      DB_USER: ${DB_USER:-smart_travel}
+      DB_PASSWORD: ${DB_PASSWORD:-smart_travel}
+      # Không dùng CORS_ORIGINS của .env (đó là origin Vite dev 5173); FE trong compose chạy ở 8081.
+      CORS_ORIGINS: ${FULL_CORS_ORIGINS:-http://localhost:8081}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required (>= 32 bytes)}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      FORWARD_HEADERS_STRATEGY: ${FORWARD_HEADERS_STRATEGY:-none}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+  frontend:
+    profiles: [ "full" ]
+    build:
+      context: ./frontend
+      args:
+        VITE_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+    depends_on:
+      - backend
+    ports:
+      - "8081:80"
+
+volumes:
+  pgdata:

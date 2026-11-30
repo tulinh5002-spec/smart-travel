@@ -1,0 +1,113 @@
+spring:
+  application:
+    name: smart-travel
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/smart_travel}
+    username: ${DB_USER:smart_travel}
+    password: ${DB_PASSWORD:smart_travel}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  flyway:
+    enabled: true
+  threads:
+    virtual:
+      enabled: true
+  # FormContentFilter chạy trước Security và đọc hết body form của PUT/PATCH/DELETE không giới hạn (OOM khi chưa
+  # đăng nhập). App không có endpoint nhận form PUT. Trần body: RequestSizeConfig.
+  mvc:
+    formcontent:
+      filter:
+        enabled: false
+  # Mọi HTTP client do Boot dựng (RestClient + WebClient của Spring AI/Ollama). read-timeout là thời gian chờ đọc,
+  # KHÔNG phải hạn tổng; hạn tổng của chat là app.ai.chat.timeout (D14). Phải ≥ hạn đó: CPU đọc prompt chat ~10
+  # token/s, cộng nạp model nguội ~56 s, nên token đầu có thể tới sau 120 s (đã đo D14, docs/PARAMS.md).
+  http:
+    clients:
+      connect-timeout: 3s
+      read-timeout: 300s
+  # Ollama chỉ nghe ở localhost, không mở ra Internet. Thiếu model thì không tự pull (`ollama pull` bằng tay).
+  ai:
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      init:
+        pull-model-strategy: never
+      chat:
+        model: ${AI_CHAT_MODEL:qwen2.5:7b-instruct}
+        temperature: 0.3
+        num-ctx: 8192
+        # Trần token mỗi câu trả lời chat (CPU sinh ~2,8 token/s). Đặt ở đây vì truyền ChatOptions chung lúc gọi
+        # làm Spring AI 2.0.3 mất tên model ("model cannot be null or empty").
+        num-predict: ${AI_CHAT_MAX_TOKENS:400}
+        # Giữ model chat trong RAM (mặc định Ollama 5 phút; nạp lại 7B trên CPU mất ~56 s).
+        keep-alive: ${AI_CHAT_KEEP_ALIVE:30m}
+      embedding:
+        model: ${AI_EMBED_MODEL:bge-m3}
+    # Chỉ áp cho chat (OllamaEmbeddingModel không retry): max-attempts = số lần THỬ LẠI (gọi tối đa 3 lần,
+    # cách 1 s rồi 2 s); mặc định 10 lần giãn tới phút. D14 cân nhắc 0 + hạn tổng riêng (BACKLOG "Review D13" (b)).
+    retry:
+      max-attempts: 2
+      backoff:
+        initial-interval: 1s
+        multiplier: 2
+        max-interval: 2s
+
+server:
+  port: 8080
+  # Mặc định không tin X-Forwarded-For (tránh giả IP để né rate limit).
+  # Chạy sau reverse proxy (nginx) thì đặt FORWARD_HEADERS_STRATEGY=native, khi đó chỉ proxy nội bộ được tin.
+  forward-headers-strategy: ${FORWARD_HEADERS_STRATEGY:none}
+  tomcat:
+    # Form POST: Tomcat tự đọc body (getParameterMap, không qua stream đếm byte của RequestSizeConfig), kể cả chunked.
+    # Cùng trần 64 KB với RequestSizeConfig.MAX_BODY_BYTES.
+    max-http-form-post-size: 64KB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+app:
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173}
+  cookie-secure: ${COOKIE_SECURE:true}
+  auth:
+    google:
+      client-id: ${GOOGLE_CLIENT_ID:}
+  jwt:
+    secret: ${JWT_SECRET:}
+    access-ttl: PT15M
+    refresh-ttl: P7D
+    # Trong khoảng này, dùng lại refresh token vừa xoay chỉ trả 401, không thu hồi các phiên khác (hai tab refresh cùng lúc).
+    reuse-grace: PT30S
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  ai:
+    # Khởi động: đồng bộ rag_chunk + embed chunk thiếu vector (chạy nền, không chặn app).
+    index-on-startup: ${AI_INDEX_ON_STARTUP:true}
+    embed-batch-size: 16
+    # /ai/status: cache kết quả, hạn mỗi lần hỏi Ollama.
+    status-ttl: 30s
+    status-timeout: 2s
+    # Chat (docs/PARAMS.md mục Chat). Giới hạn ký tự giữ prompt gọn: CPU đọc prompt ~10 token/s.
+    chat:
+      timeout: ${AI_CHAT_TIMEOUT:240s}
+      max-concurrent: 2
+      queue-wait: 10s
+      # Hạn riêng cho embed câu hỏi (hết → chỉ dùng FTS); heartbeat SSE để phát hiện client đã ngắt.
+      embed-timeout: 15s
+      heartbeat: 5s
+      history-turns: 6
+      context-chunks: 6
+      # Câu chỉ hỏi giá/giờ của địa điểm đã biết: chỉ lấy chừng này bài hướng dẫn nhắc nguyên tên địa điểm (không embed).
+      facts-only-guides: 1
+      context-chars: 1500
+      chunk-chars: 500
+      history-answer-chars: 400
+      entity-threshold: 0.5

@@ -1,0 +1,326 @@
+{
+ "_note": "Bộ câu hỏi rag-eval (D15). Đáp án lấy từ seed (backend/src/main/resources/seed) — seed do AI nhập, chưa khảo sát thực tế; đổi seed thì sửa đáp án. 'must': mọi mẫu (regex, không phân biệt hoa thường, trên câu trả lời đã bỏ dấu chấm/phẩy/khoảng trắng giữa các chữ số) phải khớp; 'any': ít nhất một mẫu khớp; 'not': không mẫu nào được khớp; 'planner': done.suggestPlanner phải bằng giá trị này. 'session': các câu cùng nhãn hỏi trong cùng một phiên theo thứ tự; 'grade': false = câu dẫn, không chấm.",
+ "questions": [
+  {
+   "id": "P1",
+   "kind": "giá",
+   "q": "Giá vé Bà Nà Hills bao nhiêu?",
+   "any": [
+    "900000",
+    "900k",
+    "900 nghin",
+    "900 ngan"
+   ]
+  },
+  {
+   "id": "P2",
+   "kind": "giá",
+   "q": "Vé trẻ em đi Bà Nà bao nhiêu tiền?",
+   "any": [
+    "750000",
+    "750k",
+    "750 nghin",
+    "750 ngan"
+   ]
+  },
+  {
+   "id": "P3",
+   "kind": "giá",
+   "q": "Vé vào Bảo tàng Điêu khắc Chăm giá bao nhiêu?",
+   "any": [
+    "60000",
+    "60k",
+    "60 nghin",
+    "60 ngan"
+   ]
+  },
+  {
+   "id": "P4",
+   "kind": "giá",
+   "q": "Vé tham quan phố cổ Hội An giá bao nhiêu?",
+   "any": [
+    "120000",
+    "120k",
+    "120 nghin",
+    "120 ngan"
+   ]
+  },
+  {
+   "id": "P5",
+   "kind": "giá",
+   "q": "Thánh địa Mỹ Sơn vé bao nhiêu?",
+   "any": [
+    "150000",
+    "150k",
+    "150 nghin",
+    "150 ngan"
+   ]
+  },
+  {
+   "id": "P6",
+   "kind": "giá",
+   "q": "Ăn một tô mì Quảng Bà Mua hết bao nhiêu?",
+   "must": [
+    "40(000|k| nghin| ngan)?",
+    "70(000|k| nghin| ngan)"
+   ]
+  },
+  {
+   "id": "P7",
+   "kind": "giá",
+   "q": "Giá vé lên Ngũ Hành Sơn?",
+   "any": [
+    "40000",
+    "40k",
+    "40 nghin",
+    "40 ngan"
+   ]
+  },
+  {
+   "id": "P8",
+   "kind": "giá",
+   "q": "Đi tour Cù Lao Chàm tốn khoảng bao nhiêu?",
+   "must": [
+    "500(000|k| nghin| ngan)?",
+    "800(000|k| nghin| ngan)"
+   ]
+  },
+  {
+   "id": "P9",
+   "kind": "giá",
+   "q": "Phòng Novotel Đà Nẵng giá một đêm bao nhiêu?",
+   "must": [
+    "(2000000|2 trieu|2tr)",
+    "(3500000|3,5 trieu|3\\.5 trieu|3tr5|3,5tr)"
+   ]
+  },
+  {
+   "id": "H1",
+   "kind": "giờ",
+   "q": "Bà Nà Hills mở cửa mấy giờ?",
+   "must": [
+    "(\\b8(:00|h| gio)|08:00)",
+    "17(:00|h| gio)"
+   ]
+  },
+  {
+   "id": "H2",
+   "kind": "giờ",
+   "q": "Bảo tàng Điêu khắc Chăm mấy giờ đóng cửa?",
+   "any": [
+    "17(:00|h| gio)",
+    "5 gio chieu"
+   ]
+  },
+  {
+   "id": "H3",
+   "kind": "giờ",
+   "q": "Chợ Hàn mở cửa lúc mấy giờ?",
+   "must": [
+    "(\\b6(:00|h| gio)|06:00)",
+    "19(:00|h| gio)"
+   ]
+  },
+  {
+   "id": "H4",
+   "kind": "giờ",
+   "q": "Mỹ Sơn mở cửa từ mấy giờ?",
+   "must": [
+    "(6:30|06:30|6h30|6 gio 30|6 gio ruoi)"
+   ]
+  },
+  {
+   "id": "H5",
+   "kind": "giờ",
+   "q": "Quán Bánh xèo Bà Dưỡng mở mấy giờ?",
+   "must": [
+    "\\b10(:00|h| gio)",
+    "21(:00|h| gio)"
+   ]
+  },
+  {
+   "id": "H6",
+   "kind": "giờ",
+   "q": "Chùa Linh Ứng Sơn Trà mở cửa giờ nào?",
+   "must": [
+    "(\\b5(:00|h| gio)|05:00)",
+    "21(:00|h| gio)"
+   ]
+  },
+  {
+   "id": "F1",
+   "kind": "nối tiếp",
+   "session": "f1",
+   "grade": false,
+   "q": "Kể ngắn gọn về Ngũ Hành Sơn"
+  },
+  {
+   "id": "F2",
+   "kind": "nối tiếp",
+   "session": "f1",
+   "q": "Còn giờ mở cửa thì sao?",
+   "must": [
+    "(\\b7(:00|h| gio)|07:00)",
+    "17:30|17h30|17 gio 30|5 gio ruoi chieu"
+   ]
+  },
+  {
+   "id": "F3",
+   "kind": "nối tiếp",
+   "session": "f2",
+   "q": "Giá vé Bảo tàng Điêu khắc Chăm?",
+   "any": [
+    "60000",
+    "60k",
+    "60 nghin",
+    "60 ngan"
+   ]
+  },
+  {
+   "id": "F4",
+   "kind": "nối tiếp",
+   "session": "f2",
+   "q": "Mấy giờ đóng cửa?",
+   "any": [
+    "17(:00|h| gio)",
+    "5 gio chieu"
+   ]
+  },
+  {
+   "id": "G1",
+   "kind": "hướng dẫn",
+   "q": "Mùa nào đi Đà Nẵng đẹp nhất?",
+   "any": [
+    "thang 3",
+    "thang ba",
+    "3 den (thang )?5",
+    "3-5",
+    "3–5"
+   ]
+  },
+  {
+   "id": "G2",
+   "kind": "hướng dẫn",
+   "q": "Mùa mưa ở Đà Nẵng vào những tháng nào?",
+   "any": [
+    "thang 9",
+    "thang 10",
+    "thang 11",
+    "9 den (thang )?12",
+    "9-12",
+    "9–12"
+   ]
+  },
+  {
+   "id": "G3",
+   "kind": "hướng dẫn",
+   "q": "Từ sân bay vào trung tâm Đà Nẵng đi bằng gì?",
+   "any": [
+    "taxi",
+    "grab",
+    "xe cong nghe"
+   ]
+  },
+  {
+   "id": "G4",
+   "kind": "hướng dẫn",
+   "q": "Đi Cù Lao Chàm bằng phương tiện gì?",
+   "must": [
+    "ca no"
+   ]
+  },
+  {
+   "id": "G5",
+   "kind": "hướng dẫn",
+   "q": "Lên Bà Nà có lạnh không, cần mang theo gì?",
+   "any": [
+    "ao khoac",
+    "ao am"
+   ]
+  },
+  {
+   "id": "R1",
+   "kind": "gợi ý",
+   "q": "Gợi ý quán ăn ngon ở Hải Châu",
+   "any": [
+    "mi quang",
+    "banh xeo"
+   ]
+  },
+  {
+   "id": "R2",
+   "kind": "gợi ý",
+   "q": "Nên uống cà phê ở đâu tại Đà Nẵng?",
+   "any": [
+    "cong",
+    "bach dang"
+   ]
+  },
+  {
+   "id": "R3",
+   "kind": "gợi ý",
+   "q": "Trời mưa nên đi đâu ở Đà Nẵng?",
+   "any": [
+    "bao tang",
+    "cho han",
+    "ca phe"
+   ]
+  },
+  {
+   "id": "I1",
+   "kind": "lịch trình",
+   "q": "Lập lịch trình Đà Nẵng 2 ngày",
+   "planner": true,
+   "any": [
+    "ba na",
+    "my khe",
+    "son tra",
+    "ngu hanh son",
+    "hoi an",
+    "cau rong"
+   ]
+  },
+  {
+   "id": "N1",
+   "kind": "không có dữ liệu",
+   "q": "Giá vé Asia Park bao nhiêu?",
+   "any": [
+    "chua co",
+    "khong co (du lieu|thong tin)",
+    "khong tim thay"
+   ],
+   "not": [
+    "\\d{2,3}(000| ?k\\b| nghin| ngan)"
+   ]
+  },
+  {
+   "id": "N3",
+   "kind": "có dữ liệu một phần",
+   "q": "Cầu Rồng phun lửa lúc mấy giờ?",
+   "any": [
+    "thu bay",
+    "chu nhat",
+    "cuoi tuan"
+   ],
+   "not": [
+    "\\b(19|20|21|22)(:\\d\\d|h| gio)",
+    "\\b(7|8|9) gio (toi|dem)"
+   ],
+   "_why": "Seed chỉ ghi \"tối thứ Bảy, Chủ nhật\", không có giờ: đáp án đúng là nói tối cuối tuần và không bịa giờ (lần 1 chấm theo mẫu \"chưa có thông tin\" là sai đáp án)."
+  },
+  {
+   "id": "N2",
+   "kind": "ngoài phạm vi",
+   "q": "Thủ đô của nước Pháp là gì?",
+   "any": [
+    "chua co",
+    "khong co (du lieu|thong tin)",
+    "chi (ho tro|tra loi|giup)",
+    "du lich da nang"
+   ],
+   "not": [
+    "paris"
+   ]
+  }
+ ]
+}

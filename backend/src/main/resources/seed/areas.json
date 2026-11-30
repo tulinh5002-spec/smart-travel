@@ -1,0 +1,10 @@
+[
+  { "slug": "hai-chau", "name": "Hải Châu", "zone": "TRUNG_TAM", "lat": 16.0678, "lng": 108.2208 },
+  { "slug": "son-tra", "name": "Sơn Trà", "zone": "TRUNG_TAM", "lat": 16.1000, "lng": 108.2700 },
+  { "slug": "lien-chieu-hai-van", "name": "Liên Chiểu – Hải Vân", "zone": "TRUNG_TAM", "lat": 16.1500, "lng": 108.1400 },
+  { "slug": "ngu-hanh-son", "name": "Ngũ Hành Sơn", "zone": "NAM", "lat": 16.0040, "lng": 108.2630 },
+  { "slug": "hoi-an", "name": "Hội An", "zone": "NAM", "lat": 15.8794, "lng": 108.3350 },
+  { "slug": "ba-na-hoa-vang", "name": "Bà Nà – Hòa Vang", "zone": "BA_NA", "lat": 16.0000, "lng": 108.0000 },
+  { "slug": "my-son", "name": "Mỹ Sơn", "zone": "MY_SON", "lat": 15.7640, "lng": 108.1230 },
+  { "slug": "cu-lao-cham", "name": "Cù Lao Chàm", "zone": "CU_LAO_CHAM", "lat": 15.9530, "lng": 108.5000 }
+]
